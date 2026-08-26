@@ -18,7 +18,7 @@ export function validateLottie(input: unknown): ValidationResult {
   const issues: ValidationIssue[] = [];
   let animatedProps = 0;
 
-  if (typeof input !== 'object' || input === null) {
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) {
     return {
       valid: false,
       issues: [
