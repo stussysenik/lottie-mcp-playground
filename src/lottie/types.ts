@@ -26,7 +26,7 @@ export interface Animatable {
 }
 
 export interface ShapeTransform {
-  readonly ty: "tr";
+  readonly ty: 'tr';
   readonly p: Animatable;
   readonly a: Animatable;
   readonly s: Animatable;
@@ -37,7 +37,7 @@ export interface ShapeTransform {
 }
 
 export interface GroupShape {
-  readonly ty: "gr";
+  readonly ty: 'gr';
   readonly nm?: string;
   readonly it: readonly ShapeNode[];
   readonly np?: number;
@@ -45,7 +45,7 @@ export interface GroupShape {
 }
 
 export interface RectShape {
-  readonly ty: "rc";
+  readonly ty: 'rc';
   readonly p: Animatable;
   readonly s: Animatable;
   readonly r: Animatable;
@@ -53,21 +53,21 @@ export interface RectShape {
 }
 
 export interface EllipseShape {
-  readonly ty: "el";
+  readonly ty: 'el';
   readonly p: Animatable;
   readonly s: Animatable;
   readonly d?: 1 | 2 | 3;
 }
 
 export interface FillShape {
-  readonly ty: "fl";
+  readonly ty: 'fl';
   readonly c: Animatable;
   readonly o: Animatable;
   readonly r: 1 | 2;
 }
 
 export interface StrokeShape {
-  readonly ty: "st";
+  readonly ty: 'st';
   readonly c: Animatable;
   readonly o: Animatable;
   readonly w: Animatable;
@@ -76,7 +76,7 @@ export interface StrokeShape {
 }
 
 export interface TrimPathShape {
-  readonly ty: "tm";
+  readonly ty: 'tm';
   readonly s: Animatable;
   readonly e: Animatable;
   readonly o: Animatable;

@@ -7,17 +7,17 @@ import {
   shapeLayer,
   shapeTransform,
   staticProp,
-} from "../lottie/builders.js";
-import type { Keyframe } from "../lottie/types.js";
-import type { PresetDefinition } from "./types.js";
+} from '../lottie/builders.js';
+import type { Keyframe } from '../lottie/types.js';
+import type { PresetDefinition } from './types.js';
 
 const LIFT = 0.25;
 const PEAK = 0.5;
 
 export const dotsPreset: PresetDefinition = {
-  id: "dots",
-  title: "Wave Dots",
-  summary: "Typing-indicator dots bouncing in a staggered wave, seamless loop.",
+  id: 'dots',
+  title: 'Wave Dots',
+  summary: 'Typing-indicator dots bouncing in a staggered wave, seamless loop.',
   colorCount: 1,
   generate: ({ size, frames, fps, colors }) => {
     const count = 5;
@@ -38,11 +38,13 @@ export const dotsPreset: PresetDefinition = {
       ]);
       layers.push(
         shapeLayer(i + 1, `dot-${i}`, [dot], frames, {
-          p: animatedProp(bounceKeyframes(x, restY, peakY, i, windowLen, frames)),
+          p: animatedProp(
+            bounceKeyframes(x, restY, peakY, i, windowLen, frames),
+          ),
         }),
       );
     }
-    return composition("wave-dots", size, size, fps, frames, layers);
+    return composition('wave-dots', size, size, fps, frames, layers);
   },
 };
 

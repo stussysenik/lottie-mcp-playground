@@ -1,10 +1,10 @@
-import type { LottieComposition } from "../lottie/types.js";
+import type { LottieComposition } from '../lottie/types.js';
 
 export interface PresetInput {
-  readonly size?: number;
-  readonly duration?: number;
-  readonly fps?: number;
-  readonly colors?: readonly string[];
+  readonly size?: number | undefined;
+  readonly duration?: number | undefined;
+  readonly fps?: number | undefined;
+  readonly colors?: readonly string[] | undefined;
 }
 
 export interface ResolvedConfig {
@@ -23,14 +23,17 @@ export interface PresetDefinition {
 }
 
 export const DEFAULT_PALETTE: readonly string[] = [
-  "#6366F1",
-  "#22D3EE",
-  "#F59E0B",
-  "#EC4899",
-  "#34D399",
+  '#6366F1',
+  '#22D3EE',
+  '#F59E0B',
+  '#EC4899',
+  '#34D399',
 ];
 
-export function resolveConfig(input: PresetInput, minDuration = 0.4): ResolvedConfig {
+export function resolveConfig(
+  input: PresetInput,
+  minDuration = 0.4,
+): ResolvedConfig {
   const size = clamp(input.size ?? 200, 32, 2048);
   const fps = clamp(Math.round(input.fps ?? 60), 8, 120);
   const duration = clamp(input.duration ?? 1.2, minDuration, 30);
@@ -38,7 +41,8 @@ export function resolveConfig(input: PresetInput, minDuration = 0.4): ResolvedCo
     size,
     fps,
     frames: Math.max(2, Math.round(duration * fps)),
-    colors: input.colors && input.colors.length > 0 ? input.colors : DEFAULT_PALETTE,
+    colors:
+      input.colors && input.colors.length > 0 ? input.colors : DEFAULT_PALETTE,
   };
 }
 

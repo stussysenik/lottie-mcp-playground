@@ -1,10 +1,10 @@
-import type { PresetDefinition } from "./types.js";
-import { bouncePreset } from "./bounce.js";
-import { confettiPreset } from "./confetti.js";
-import { dotsPreset } from "./dots.js";
-import { progressPreset } from "./progress.js";
-import { pulsePreset } from "./pulse.js";
-import { spinnerPreset } from "./spinner.js";
+import type { PresetDefinition } from './types.js';
+import { bouncePreset } from './bounce.js';
+import { confettiPreset } from './confetti.js';
+import { dotsPreset } from './dots.js';
+import { progressPreset } from './progress.js';
+import { pulsePreset } from './pulse.js';
+import { spinnerPreset } from './spinner.js';
 
 export const PRESETS: readonly PresetDefinition[] = [
   spinnerPreset,
