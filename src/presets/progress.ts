@@ -68,8 +68,8 @@ function widthPulse(frames: number): Keyframe[] {
   const even = { x: 0.5, y: 0.5 };
   const half = Math.round(frames / 2);
   return [
-    { t: 0, s: [78, 100], e: [112, 100], i: even, o: even },
-    { t: half, s: [112, 100], e: [78, 100], i: even, o: even },
-    { t: Math.ceil(frames), s: [78, 100] },
+    { t: 0, s: [78, 100, 100], e: [112, 100, 100], i: even, o: even },
+    { t: half, s: [112, 100, 100], e: [78, 100, 100], i: even, o: even },
+    { t: Math.ceil(frames), s: [78, 100, 100] },
   ];
 }
