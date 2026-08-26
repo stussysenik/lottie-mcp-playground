@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>lottie-mcp — Lottie animations for AI agents</title>
+    <style>
+      :root {
+        --bg: #0b0d12;
+        --panel: #13161f;
+        --fg: #e8ecf4;
+        --muted: #94a3b8;
+        --accent: #6366f1;
+        --accent2: #22d3ee;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+        line-height: 1.5;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      header {
+        padding: 56px 0 32px;
+        text-align: center;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 56px);
+        margin: 0 0 12px;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, var(--accent2), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .tag {
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .pill {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 6px 14px;
+        border: 1px solid #2a2f3d;
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin: 40px 0;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid #1e2230;
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+      }
+      .card .stage {
+        width: 100%;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .card p {
+        margin: 10px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      h2 {
+        font-size: 28px;
+        margin: 48px 0 16px;
+        text-align: center;
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+        margin: 24px 0 56px;
+      }
+      .tool {
+        background: var(--panel);
+        border: 1px solid #1e2230;
+        border-radius: 12px;
+        padding: 18px;
+      }
+      .tool code {
+        color: var(--accent2);
+        font-size: 13px;
+      }
+      .tool span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 4px;
+      }
+      .pricing {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin: 24px 0 56px;
+      }
+      .price {
+        background: var(--panel);
+        border: 1px solid #1e2230;
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+      }
+      .price.pro {
+        border-color: var(--accent);
+      }
+      .price h3 {
+        margin: 0 0 4px;
+        font-size: 18px;
+      }
+      .price .amt {
+        font-size: 36px;
+        font-weight: 700;
+        margin: 8px 0;
+      }
+      .price .samt {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .price ul {
+        list-style: none;
+        padding: 0;
+        margin: 16px 0 0;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .price ul li {
+        padding: 4px 0;
+      }
+      .cta {
+        text-align: center;
+        margin: 48px 0 64px;
+      }
+      .cta a {
+        display: inline-block;
+        padding: 14px 28px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .cta a:hover {
+        background: #4f46e5;
+      }
+      .cta .sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 32px 0 48px;
+        border-top: 1px solid #1e2230;
+      }
+      a {
+        color: var(--accent2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>lottie-mcp</h1>
+        <p class="tag">
+          Production-ready Lottie animations for AI agents. Describe what you
+          want — get back a <code>.json</code> that drops straight into
+          lottie-web, lottie-ios, lottie-android.
+        </p>
+        <span class="pill">MCP server · 6 presets · open source core</span>
+      </header>
+
+      <h2>See them in action</h2>
+      <div class="grid" id="stages"></div>
+
+      <h2>Six tools, one protocol</h2>
+      <div class="tools">
+        <div class="tool">
+          <code>list_presets</code
+          ><span>Browse available animation presets.</span>
+        </div>
+        <div class="tool">
+          <code>generate_animation</code
+          ><span>Build Lottie JSON from a preset + your params.</span>
+        </div>
+        <div class="tool">
+          <code>export_preview</code
+          ><span>Write a self-contained playable .html file.</span>
+        </div>
+        <div class="tool">
+          <code>validate_lottie</code
+          ><span>Validate any Lottie JSON; errors + stats.</span>
+        </div>
+        <div class="tool">
+          <code>suggest_animation</code
+          ><span>Natural language → preset (NIM-powered).</span>
+        </div>
+        <div class="tool">
+          <code>verify_render</code
+          ><span>VLM visual QA of a rendered frame (NIM-powered).</span>
+        </div>
+      </div>
+
+      <h2>Pricing</h2>
+      <div class="pricing">
+        <div class="price">
+          <h3>Open Source</h3>
+          <div class="amt">$0</div>
+          <div class="samt">free forever</div>
+          <ul>
+            <li>All 6 core presets</li>
+            <li>generate · preview · validate</li>
+            <li>MIT license</li>
+          </ul>
+        </div>
+        <div class="price pro">
+          <h3>Pro</h3>
+          <div class="amt">$29</div>
+          <div class="samt">one-time</div>
+          <ul>
+            <li>Everything in OSS</li>
+            <li>30+ premium presets</li>
+            <li>Custom brand color packs</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h3>NIM Cloud</h3>
+          <div class="amt">$0.01</div>
+          <div class="samt">/ suggestion or verify call</div>
+          <ul>
+            <li>suggest_animation AI</li>
+            <li>verify_render VLM QA</li>
+            <li>Powered by NVIDIA NIM</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a
+          href="https://lottie.lemonsqueezy.com/checkout/buy/lottie-mcp-pro"
+          target="_blank"
+          rel="noopener"
+          >Buy Pro — $29 one-time →</a
+        >
+        <div class="sub">
+          npx lottie-mcp · works in Claude Code, Cursor, Windsurf · 12 premium
+          presets unlocked via license key
+        </div>
+      </div>
+
+      <footer>
+        lottie-mcp · MIT · presets rendering-verified against lottie-web 5.12.2
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+    <script type="module">
+      const PRESETS = [
+        'spinner',
+        'bounce',
+        'confetti',
+        'pulse',
+        'dots',
+        'progress',
+      ];
+      const stages = document.getElementById('stages');
+      const res = await fetch('anim-data.json').then((r) => r.json());
+      for (const id of PRESETS) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        const stage = document.createElement('div');
+        stage.className = 'stage';
+        card.appendChild(stage);
+        const label = document.createElement('p');
+        label.textContent = id;
+        card.appendChild(label);
+        stages.appendChild(card);
+        lottie.loadAnimation({
+          container: stage,
+          renderer: 'svg',
+          loop: true,
+          autoplay: true,
+          animationData: res[id],
+        });
+      }
+    </script>
+  </body>
+</html>

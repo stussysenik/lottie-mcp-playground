@@ -1,0 +1,10 @@
+node_modules/
+src/
+*.log
+.env
+.env.local
+.qa-shots/
+/tsconfig.json
+/scripts/
+/dist/index.js.map
+landing/
