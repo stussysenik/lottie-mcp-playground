@@ -18,6 +18,7 @@ export interface Keyframe {
   readonly e?: readonly number[];
   readonly i?: { readonly x: number | number[]; readonly y: number | number[] };
   readonly o?: { readonly x: number | number[]; readonly y: number | number[] };
+  readonly h?: 1;
 }
 
 export interface Animatable {
@@ -59,6 +60,18 @@ export interface EllipseShape {
   readonly d?: 1 | 2 | 3;
 }
 
+export interface BezierVertices {
+  readonly i: readonly (readonly number[])[];
+  readonly o: readonly (readonly number[])[];
+  readonly v: readonly (readonly number[])[];
+  readonly c: boolean;
+}
+
+export interface PathShape {
+  readonly ty: 'sh';
+  readonly ks: { readonly a: 0; readonly k: BezierVertices };
+}
+
 export interface FillShape {
   readonly ty: 'fl';
   readonly c: Animatable;
@@ -87,6 +100,7 @@ export type ShapeNode =
   | GroupShape
   | RectShape
   | EllipseShape
+  | PathShape
   | FillShape
   | StrokeShape
   | TrimPathShape

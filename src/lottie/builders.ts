@@ -5,6 +5,7 @@ import type {
   GroupShape,
   Keyframe,
   LottieComposition,
+  PathShape,
   PropValue,
   RectShape,
   Rgba,
@@ -21,7 +22,7 @@ export const LINEAR = { x: 0.167, y: 0.167 } as const;
 
 export function hexToRgba(hex: string): Rgba {
   const h = hex.replace('#', '');
-  if (h.length !== 6) throw new Error(`Invalid hex color: ${hex}`);
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) throw new Error(`Invalid hex color: ${hex}`);
   return {
     r: parseInt(h.slice(0, 2), 16) / 255,
     g: parseInt(h.slice(2, 4), 16) / 255,
@@ -41,7 +42,64 @@ export function staticProp(value: PropValue): Animatable {
 export function animatedProp(keyframes: readonly Keyframe[]): Animatable {
   if (keyframes.length === 0)
     throw new Error('animatedProp requires >=1 keyframe');
-  return { a: 1, k: keyframes };
+  return { a: 1, k: normalizeKeyframes(keyframes) };
+}
+
+// lottie-web requires, on every segment-start keyframe: an `e` end value,
+// array-form easing (or `h:1` for holds). A keyframe missing easing collapses
+// the whole property to a -999999 sentinel at render time. Easing arrays are
+// padded to the value's dimension count so multi-component props interpolate.
+function normalizeKeyframes(keyframes: readonly Keyframe[]): Keyframe[] {
+  return keyframes.map((kf, index) => {
+    const next = keyframes[index + 1];
+    if (next === undefined) return kf;
+    const dims = Array.isArray(kf.s) ? kf.s.length : 1;
+    const end = kf.e ?? next.s;
+    if (kf.i !== undefined || kf.o !== undefined) {
+      return {
+        ...kf,
+        e: end,
+        i: kf.i ? asArrayEasing(kf.i, dims) : linearEasing(dims),
+        o: kf.o ? asArrayEasing(kf.o, dims) : linearEasing(dims),
+      };
+    }
+    if (arraysEqual(kf.s, next.s)) {
+      return { ...kf, e: end, h: 1 };
+    }
+    return { ...kf, e: end, i: linearEasing(dims), o: linearEasing(dims) };
+  });
+}
+
+const LINEAR_VALUE = 0.167;
+
+function linearEasing(dims: number): {
+  x: number[];
+  y: number[];
+} {
+  return {
+    x: Array.from({ length: dims }, () => LINEAR_VALUE),
+    y: Array.from({ length: dims }, () => LINEAR_VALUE),
+  };
+}
+
+function arraysEqual(a: readonly number[], b: readonly number[]): boolean {
+  return a.length === b.length && a.every((v, i) => v === b[i]);
+}
+
+function asArrayEasing(
+  easing: { readonly x: number | number[]; readonly y: number | number[] },
+  dims: number,
+): { readonly x: number[]; readonly y: number[] } {
+  return {
+    x: padToDims(easing.x, dims),
+    y: padToDims(easing.y, dims),
+  };
+}
+
+function padToDims(value: number | readonly number[], dims: number): number[] {
+  const arr = Array.isArray(value) ? [...value] : [value];
+  while (arr.length < dims) arr.push(arr[arr.length - 1]!);
+  return arr;
 }
 
 export function holdProp(value: readonly number[]): Animatable {
@@ -95,13 +153,36 @@ export function rect(
   y: number,
   w: number,
   h: number,
-  radius: number,
+  radius: number | Animatable,
 ): RectShape {
   return {
     ty: 'rc',
     p: staticProp([x, y]),
     s: staticProp([w, h]),
-    r: staticProp(radius),
+    r: typeof radius === 'number' ? staticProp(radius) : radius,
+  };
+}
+
+export function path(
+  vertices: readonly (readonly [number, number])[],
+  closed = false,
+  tangents?: {
+    readonly i?: readonly (readonly number[])[];
+    readonly o?: readonly (readonly number[])[];
+  },
+): PathShape {
+  const zero = vertices.map(() => [0, 0]);
+  return {
+    ty: 'sh',
+    ks: {
+      a: 0,
+      k: {
+        i: tangents?.i ?? zero,
+        o: tangents?.o ?? zero,
+        v: vertices.map(([x, y]) => [x, y]),
+        c: closed,
+      },
+    },
   };
 }
 
