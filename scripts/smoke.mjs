@@ -63,6 +63,7 @@ child.stdin.write(
 const listed = await rpc('tools/list', {});
 const toolNames = listed.result.tools.map((t) => t.name);
 for (const expected of [
+  'license_status',
   'list_presets',
   'generate_animation',
   'export_preview',
@@ -76,9 +77,18 @@ const catalog = await rpc('tools/call', {
   arguments: {},
 });
 const presetIds = catalog.result.structuredContent.presets.map((p) => p.id);
-assert(presetIds.length === 6, `six presets exposed (${presetIds.join(', ')})`);
+assert(presetIds.length === 18, `18 presets exposed (${presetIds.join(', ')})`);
 
-for (const preset of presetIds) {
+// Test OSS presets generate without license
+const ossPresets = [
+  'spinner',
+  'bounce',
+  'confetti',
+  'pulse',
+  'dots',
+  'progress',
+];
+for (const preset of ossPresets) {
   const res = await rpc('tools/call', {
     name: 'generate_animation',
     arguments: { preset, colors: ['#FF0000', '#00FF00'] },
@@ -126,6 +136,29 @@ assert(
   html.includes('lottie.loadAnimation') && html.includes('"v"'),
   'preview HTML written and embeds animation',
 );
+
+// Pro presets should be listed but throw without license
+const proPresets = [
+  'success-check',
+  'error-shake',
+  'notification-bell',
+  'heart-like',
+  'download-arrow',
+  'upload-cloud',
+  'typing-dots',
+  'skeleton-loader',
+  'celebration-burst',
+  'morph-shapes',
+  'hourglass',
+  'ripple-touch',
+];
+for (const preset of proPresets) {
+  const res = await rpc('tools/call', {
+    name: 'generate_animation',
+    arguments: { preset, colors: ['#FF0000'] },
+  });
+  assert(res.result.isError === true, `${preset}: blocked without license`);
+}
 
 child.kill();
 console.log('\nALL SMOKE TESTS PASSED');
