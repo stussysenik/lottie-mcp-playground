@@ -44,8 +44,8 @@ export const progressPreset: PresetDefinition = {
     const barLayer = shapeLayer(2, 'bar', [bar], frames);
 
     return composition('indeterminate-progress', size, size, fps, frames, [
-      trackLayer,
       barLayer,
+      trackLayer,
     ]);
   },
 };

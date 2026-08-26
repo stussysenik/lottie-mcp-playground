@@ -13,6 +13,7 @@ import type { PresetDefinition } from './types.js';
 
 const START_SCALE = 16;
 const PEAK_OPACITY = 85;
+const PULSES_PER_RING = 2;
 
 export const pulsePreset: PresetDefinition = {
   id: 'pulse',
@@ -22,11 +23,10 @@ export const pulsePreset: PresetDefinition = {
   generate: ({ size, frames, fps, colors }) => {
     const rings = 3;
     const radius = size * 0.36;
-    const cycleLen = frames / rings;
+    const cycleLen = frames / PULSES_PER_RING;
     const layers = [];
 
     for (let j = 0; j < rings; j++) {
-      const phase = j * cycleLen;
       const shape = group(`ring-${j}`, [
         ellipse(0, 0, radius * 2, radius * 2),
         stroke(colors[0]!, size * 0.02),
@@ -35,8 +35,8 @@ export const pulsePreset: PresetDefinition = {
       layers.push(
         shapeLayer(j + 1, `ring-${j}`, [shape], frames, {
           p: staticProp([size / 2, size / 2, 0]),
-          s: animatedProp(scaleKeyframes(phase, cycleLen)),
-          o: animatedProp(opacityKeyframes(phase, cycleLen)),
+          s: animatedProp(scaleKeyframes(j, rings, cycleLen, frames)),
+          o: animatedProp(opacityKeyframes(j, rings, cycleLen, frames)),
         }),
       );
     }
@@ -44,28 +44,49 @@ export const pulsePreset: PresetDefinition = {
   },
 };
 
-function scaleKeyframes(phase: number, cycleLen: number): Keyframe[] {
-  return [
-    {
-      t: Math.round(phase),
-      s: [START_SCALE, START_SCALE, 100],
-      e: [100, 100, 100],
-    },
-    { t: Math.round(phase + cycleLen), s: [100, 100, 100] },
-  ];
+function pulseStarts(
+  ringIndex: number,
+  ringCount: number,
+  cycleLen: number,
+  total: number,
+): number[] {
+  const stagger = cycleLen / ringCount;
+  const starts = [];
+  for (let k = 0; k < PULSES_PER_RING; k++) {
+    const start = ringIndex * stagger + k * cycleLen;
+    if (start + cycleLen <= total + 0.001) starts.push(start);
+  }
+  return starts;
 }
 
-function opacityKeyframes(phase: number, cycleLen: number): Keyframe[] {
-  const end = Math.round(phase + cycleLen);
-  if (phase === 0) {
-    return [
-      { t: 0, s: [PEAK_OPACITY], e: [0] },
-      { t: end, s: [0] },
-    ];
+function scaleKeyframes(
+  ringIndex: number,
+  ringCount: number,
+  cycleLen: number,
+  total: number,
+): Keyframe[] {
+  const kfs: Keyframe[] = [{ t: 0, s: [START_SCALE, START_SCALE, 100] }];
+  for (const start of pulseStarts(ringIndex, ringCount, cycleLen, total)) {
+    kfs.push({ t: Math.round(start), s: [START_SCALE, START_SCALE, 100] });
+    kfs.push({ t: Math.round(start + cycleLen), s: [100, 100, 100] });
   }
-  return [
-    { t: 0, s: [0] },
-    { t: Math.round(phase), s: [0], e: [PEAK_OPACITY] },
-    { t: end, s: [0] },
-  ];
+  kfs.push({ t: Math.ceil(total), s: [100, 100, 100] });
+  return kfs;
+}
+
+function opacityKeyframes(
+  ringIndex: number,
+  ringCount: number,
+  cycleLen: number,
+  total: number,
+): Keyframe[] {
+  const ramp = Math.max(1, Math.round(cycleLen * 0.06));
+  const kfs: Keyframe[] = [{ t: 0, s: [0] }];
+  for (const start of pulseStarts(ringIndex, ringCount, cycleLen, total)) {
+    kfs.push({ t: Math.round(start), s: [0] });
+    kfs.push({ t: Math.round(start) + ramp, s: [PEAK_OPACITY] });
+    kfs.push({ t: Math.round(start + cycleLen), s: [0] });
+  }
+  kfs.push({ t: Math.ceil(total), s: [0] });
+  return kfs;
 }
