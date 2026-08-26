@@ -7,16 +7,16 @@ import {
   shapeLayer,
   shapeTransform,
   staticProp,
-} from "../lottie/builders.js";
-import type { Keyframe, ShapeNode } from "../lottie/types.js";
-import type { PresetDefinition } from "./types.js";
+} from '../lottie/builders.js';
+import type { Keyframe, ShapeNode } from '../lottie/types.js';
+import type { PresetDefinition } from './types.js';
 
 const EASE_OUT = { x: 0.16, y: 1 };
 
 export const confettiPreset: PresetDefinition = {
-  id: "confetti",
-  title: "Confetti Burst",
-  summary: "One-shot celebratory burst of colored particles flying outward.",
+  id: 'confetti',
+  title: 'Confetti Burst',
+  summary: 'One-shot celebratory burst of colored particles flying outward.',
   colorCount: 5,
   generate: ({ size, frames, fps, colors }) => {
     const count = 14;
@@ -38,18 +38,18 @@ export const confettiPreset: PresetDefinition = {
           rect(0, 0, w, hgt, 1),
           fill(colors[i % colors.length]!),
           shapeTransform(staticProp([0, 0]), {
-            p: flyOut(dx, dy, frames),
-            r: spinKeyframes(spin, frames),
-            o: fadeOut(frames),
+            p: animatedProp(flyOut(dx, dy, frames)),
+            r: animatedProp(spinKeyframes(spin, frames)),
+            o: animatedProp(fadeOut(frames)),
           }),
         ]),
       );
     }
 
-    const layer = shapeLayer(1, "confetti", particles, frames, {
+    const layer = shapeLayer(1, 'confetti', particles, frames, {
       p: staticProp([size / 2, size / 2, 0]),
     });
-    return composition("confetti-burst", size, size, fps, frames, [layer]);
+    return composition('confetti-burst', size, size, fps, frames, [layer]);
   },
 };
 

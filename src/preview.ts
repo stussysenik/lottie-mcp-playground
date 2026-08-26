@@ -1,4 +1,4 @@
-import type { LottieComposition } from "./lottie/types.js";
+import type { LottieComposition } from './lottie/types.js';
 
 const TEMPLATE = `<!doctype html>
 <html lang="en">
@@ -31,8 +31,8 @@ const TEMPLATE = `<!doctype html>
 
 export function buildPreviewHtml(animation: LottieComposition): string {
   const json = JSON.stringify(normalizeForEmbedding(animation));
-  return TEMPLATE.replace("__TITLE__", escapeHtml(animation.nm)).replace(
-    "__ANIMATION__",
+  return TEMPLATE.replace('__TITLE__', escapeHtml(animation.nm)).replace(
+    '__ANIMATION__',
     json,
   );
 }
@@ -44,16 +44,16 @@ function normalizeForEmbedding(animation: LottieComposition): unknown {
 function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (c) => {
     switch (c) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
+      case '&':
+        return '&amp;';
+      case '<':
+        return '&lt;';
+      case '>':
+        return '&gt;';
       case '"':
-        return "&quot;";
+        return '&quot;';
       default:
-        return "&#39;";
+        return '&#39;';
     }
   });
 }
