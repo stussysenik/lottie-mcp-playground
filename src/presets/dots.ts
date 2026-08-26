@@ -56,18 +56,18 @@ function bounceKeyframes(
   windowLen: number,
   totalFrames: number,
 ): Keyframe[] {
-  const kfs: Keyframe[] = [{ t: 0, s: [x, restY] }];
+  const kfs: Keyframe[] = [{ t: 0, s: [x, restY, 0] }];
   for (let j = 0; j < Math.ceil(totalFrames / windowLen); j++) {
     const liftAt = Math.round(j * windowLen + windowLen * LIFT);
     const fallAt = Math.round(j * windowLen + windowLen * PEAK);
     if (j === dotIndex) {
-      kfs.push({ t: liftAt, s: [x, restY], e: [x, peakY] });
-      kfs.push({ t: fallAt, s: [x, peakY], e: [x, restY] });
+      kfs.push({ t: liftAt, s: [x, restY, 0], e: [x, peakY, 0] });
+      kfs.push({ t: fallAt, s: [x, peakY, 0], e: [x, restY, 0] });
     } else {
-      kfs.push({ t: liftAt, s: [x, restY] });
-      kfs.push({ t: fallAt, s: [x, restY] });
+      kfs.push({ t: liftAt, s: [x, restY, 0] });
+      kfs.push({ t: fallAt, s: [x, restY, 0] });
     }
   }
-  kfs.push({ t: Math.ceil(totalFrames), s: [x, restY] });
+  kfs.push({ t: Math.ceil(totalFrames), s: [x, restY, 0] });
   return kfs;
 }
