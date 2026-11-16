@@ -1,0 +1,3 @@
+[submodule "nuxt-landing"]
+	path = nuxt-landing
+	url = https://github.com/stussysenik/lottie-nuxt-landing.git
